@@ -44,7 +44,7 @@ const toneClasses: Record<string, string> = {
 
 export function HardwareSection() {
   return (
-    <section id="hardware" className="scroll-mt-20 border-t border-ink-800 bg-ink-900/40">
+    <section className="">
       <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="mb-12 max-w-2xl">
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-400">Hardware</p>
@@ -76,7 +76,7 @@ export function HardwareSection() {
           ))}
         </div>
 
-        <div id="run" className="mt-16 scroll-mt-24 overflow-hidden rounded-2xl border border-ink-700 bg-ink-850">
+        <div className="mt-16 overflow-hidden rounded-2xl border border-ink-700 bg-ink-850">
           <div className="grid lg:grid-cols-2">
             <div className="p-8 sm:p-10">
               <h3 className="text-2xl font-bold text-white">Run it</h3>

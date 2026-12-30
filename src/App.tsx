@@ -3,9 +3,12 @@ import { modules, categoryCounts } from "./data/modules";
 import { Header, Hero, StatsStrip, FeatureGrid, HardwareSection, Footer } from "./sections";
 import ModuleBrowser from "./ModuleBrowser";
 
+export type Page = "home" | "modules" | "hardware";
+
 const CATEGORY_ORDER = ["WI-FI", "BLUETOOTH", "NETWORK", "PHYSICAL", "SCANNERS", "ANALYSIS", "AUTOMATION", "SYSTEM", "WIRELESS", "UNCATEGORISED"];
 
 export default function App() {
+  const [page, setPage] = useState<Page>("home");
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("ALL");
 
@@ -32,26 +35,41 @@ export default function App() {
     return map;
   }, [filtered]);
 
+  const go = (p: Page) => {
+    setPage(p);
+    window.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+  };
+
   return (
     <div className="min-h-screen bg-ink-950">
-      <Header />
-      <Hero moduleCount={modules.length} />
-      <StatsStrip />
-      <FeatureGrid />
-      <section id="modules" className="scroll-mt-20">
-        <ModuleBrowser
-          grouped={grouped}
-          query={query}
-          onQuery={setQuery}
-          category={category}
-          onCategory={setCategory}
-          categoryOrder={CATEGORY_ORDER}
-          categoryCounts={categoryCounts}
-          totalCount={modules.length}
-        />
-      </section>
-      <HardwareSection />
-      <Footer />
+      <Header page={page} onNavigate={go} />
+      {page === "home" && (
+        <main>
+          <Hero moduleCount={modules.length} onNavigate={go} />
+          <StatsStrip />
+          <FeatureGrid />
+        </main>
+      )}
+      {page === "modules" && (
+        <main>
+          <ModuleBrowser
+            grouped={grouped}
+            query={query}
+            onQuery={setQuery}
+            category={category}
+            onCategory={setCategory}
+            categoryOrder={CATEGORY_ORDER}
+            categoryCounts={categoryCounts}
+            totalCount={modules.length}
+          />
+        </main>
+      )}
+      {page === "hardware" && (
+        <main>
+          <HardwareSection />
+        </main>
+      )}
+      <Footer onNavigate={go} />
     </div>
   );
 }

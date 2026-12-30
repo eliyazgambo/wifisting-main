@@ -1,4 +1,4 @@
-export function Hero({ moduleCount }: { moduleCount: number }) {
+export function Hero({ moduleCount, onNavigate }: { moduleCount: number; onNavigate: (p: "home" | "modules" | "hardware") => void }) {
   return (
     <section id="top" className="relative overflow-hidden">
       <div className="grid-bg absolute inset-0" />
@@ -28,18 +28,18 @@ export function Hero({ moduleCount }: { moduleCount: number }) {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#run"
+            <button
+              onClick={() => onNavigate("hardware")}
               className="rounded-lg bg-signal-500 px-6 py-3 text-sm font-semibold text-ink-950 shadow-lg shadow-signal-900/50 transition-all hover:bg-signal-400 hover:shadow-signal-900"
             >
               Run it on Linux
-            </a>
-            <a
-              href="#modules"
+            </button>
+            <button
+              onClick={() => onNavigate("modules")}
               className="rounded-lg border border-ink-600 bg-ink-850/60 px-6 py-3 text-sm font-semibold text-ink-200 transition-colors hover:border-signal-500/60 hover:text-signal-400"
             >
               Browse the modules
-            </a>
+            </button>
           </div>
 
           <div className="mt-10 max-w-xl rounded-xl border border-ink-700 bg-ink-900/80 p-1 font-mono text-xs shadow-2xl">

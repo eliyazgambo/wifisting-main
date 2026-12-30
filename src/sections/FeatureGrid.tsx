@@ -52,7 +52,7 @@ const tagColors: Record<string, string> = {
 
 export function FeatureGrid() {
   return (
-    <section id="features" className="mx-auto max-w-7xl scroll-mt-20 px-4 py-20 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
       <div className="mb-12 max-w-2xl">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-400">Why it exists</p>
         <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">

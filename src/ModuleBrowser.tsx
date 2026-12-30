@@ -52,13 +52,13 @@ export default function ModuleBrowser({
   const shown = [...grouped.values()].reduce((n, rows) => n + rows.length, 0);
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
+    <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
       <div className="mb-10 flex flex-col gap-6">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-signal-400">Modules</p>
-          <h2 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-white sm:text-4xl">
             57 shells, one view
-          </h2>
+          </h1>
           <p className="mt-3 max-w-2xl leading-relaxed text-ink-300">
             Every module is a standalone script you can run without the GUI. Browse them by
             category or search by name and command-line verb.

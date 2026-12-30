@@ -2,26 +2,27 @@
 
 ## Product intent & audience
 
-- User uploaded a zip containing **wifisting**: a native Linux desktop app (GTK4 GUI in C + shell scripts) for wireless security testing; requires root and real Wi‑Fi/Bluetooth hardware.
-- User attempted deployment on this platform, which only builds/publishes browser-based web apps.
+- Origin: user uploaded a zip of **wifisting**, a native Linux GTK4 (C + shell scripts) wireless security-testing app requiring root and real Wi‑Fi/Bluetooth hardware. It cannot run or deploy here (web-only platform).
+- Current direction: a **web companion site** (vite-react) presenting the project — Home, Modules, Hardware pages. Audience is technical/developer-oriented (security-testing tool users).
 
 ## Brand personality & voice
 
-- Not yet established; app itself appears to be a technical/security-testing tool (developer-oriented audience).
+- Not explicitly defined; treat as technical, direct, utility-focused. Copy leans instructional ("Run it on Linux", "Get started", "Browse the modules").
 
 ## Visual design & UX direction
 
-- GTK4 desktop GUI with VTE terminal component (from extracted project structure); not directly portable to web without redesign.
-- No web UI exists yet; any web version would be a companion (docs, module browser, screenshots) or a wrapper around the shell modules.
+- Multi-page layout with header tab navigation (Home / Modules / Hardware) and a footer with navigational links; mobile menu mirrors the same navigation.
+- Pattern to keep: real page/route switching with a persistent active-tab highlight — avoid anchor scroll-to-section links, which failed in preview (including dead footer anchors).
+- All CTAs must route to actual pages: Linux/hardware CTAs → Hardware page; module browsing CTAs → Modules page.
+- A module browser exists on the Modules page presenting the shell modules.
 
 ## Decisions, constraints & rationale
 
-- Deployment error root cause: no `package.json` — not a missing file, but a project-type mismatch (native C/GTK4 app vs. web app).
-- Concluded the deployment cannot succeed here; communicated options (GitHub for the code, or build a web-based companion).
-- Platform constraint: environment can only compile/serve web apps; no GTK4/VTE/C toolchain for native builds.
+- Original native app is non-deployable here: no `package.json` and no GTK4/VTE/C toolchain; platform compiles/serves web apps only. This drove the pivot to a web companion.
+- Converted the site from single-page anchor links to a working multi-page app because tabs/links were unreliable in preview; build passes cleanly.
 
 ## Open questions & assumptions
 
-- Does the user want a web-based version (docs site or web UI around the shell modules)?
-- Assumption: the zip extraction is complete and code is intact in the project directory.
-- Unconfirmed whether user will publish to GitHub or pursue a web variant.
+- Original GTK4 source assumed intact in the project directory from the zip extraction; unconfirmed if user still wants it published to GitHub.
+- Whether the user wants deeper web functionality (e.g., web UI wrapping the shell modules) vs. a docs/showcase site remains open.
+- No `.bolt/prompt` exists; no explicit global user instructions recorded.

@@ -1,15 +1,16 @@
 import { LogoMark } from "./Header";
+import type { Page } from "../App";
 
-export function Footer() {
+export function Footer({ onNavigate }: { onNavigate: (p: Page) => void }) {
   return (
     <footer className="border-t border-ink-800 bg-ink-950">
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
         <div className="flex flex-col justify-between gap-8 md:flex-row md:items-start">
           <div className="max-w-sm">
-            <div className="flex items-center gap-2.5">
+            <button onClick={() => onNavigate("home")} className="flex items-center gap-2.5">
               <LogoMark />
               <span className="font-mono text-lg font-semibold text-white">wifisting</span>
-            </div>
+            </button>
             <p className="mt-3 text-sm leading-relaxed text-ink-300">
               A GTK4 wireless security toolkit for Linux. Early development — tested thoroughly on
               one machine with one adapter, and honest about it.
@@ -20,10 +21,9 @@ export function Footer() {
             <div>
               <p className="font-mono text-xs uppercase tracking-wider text-ink-400">Sections</p>
               <ul className="mt-3 space-y-2 text-sm">
-                <li><a href="#features" className="text-ink-300 transition-colors hover:text-signal-400">Features</a></li>
-                <li><a href="#modules" className="text-ink-300 transition-colors hover:text-signal-400">Modules</a></li>
-                <li><a href="#hardware" className="text-ink-300 transition-colors hover:text-signal-400">Hardware</a></li>
-                <li><a href="#run" className="text-ink-300 transition-colors hover:text-signal-400">Run it</a></li>
+                <li><button onClick={() => onNavigate("home")} className="text-ink-300 transition-colors hover:text-signal-400">Home</button></li>
+                <li><button onClick={() => onNavigate("modules")} className="text-ink-300 transition-colors hover:text-signal-400">Modules</button></li>
+                <li><button onClick={() => onNavigate("hardware")} className="text-ink-300 transition-colors hover:text-signal-400">Hardware</button></li>
               </ul>
             </div>
             <div>

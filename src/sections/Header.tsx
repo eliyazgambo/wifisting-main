@@ -1,18 +1,19 @@
 import { useState } from "react";
+import type { Page } from "../App";
 
-export function Header() {
+export function Header({ page, onNavigate }: { page: Page; onNavigate: (p: Page) => void }) {
   const [open, setOpen] = useState(false);
 
-  const links = [
-    { href: "#features", label: "Features" },
-    { href: "#modules", label: "Modules" },
-    { href: "#hardware", label: "Hardware" },
+  const links: { id: Page; label: string }[] = [
+    { id: "home", label: "Home" },
+    { id: "modules", label: "Modules" },
+    { id: "hardware", label: "Hardware" },
   ];
 
   return (
     <header className="sticky top-0 z-50 border-b border-ink-800 bg-ink-950/80 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <a href="#top" className="flex items-center gap-2.5">
+        <button onClick={() => onNavigate("home")} className="flex items-center gap-2.5">
           <LogoMark />
           <span className="font-mono text-lg font-semibold tracking-tight text-white">
             wifisting
@@ -20,24 +21,28 @@ export function Header() {
           <span className="hidden rounded border border-ink-600 px-1.5 py-0.5 font-mono text-[10px] text-ink-400 sm:inline">
             v1.2.0
           </span>
-        </a>
+        </button>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav className="hidden items-center gap-1 md:flex">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="text-sm font-medium text-ink-300 transition-colors hover:text-signal-400"
+            <button
+              key={l.id}
+              onClick={() => onNavigate(l.id)}
+              className={`rounded-lg px-4 py-2 text-sm font-medium transition-colors ${
+                page === l.id
+                  ? "bg-ink-800 text-signal-400"
+                  : "text-ink-300 hover:bg-ink-850 hover:text-ink-200"
+              }`}
             >
               {l.label}
-            </a>
+            </button>
           ))}
-          <a
-            href="#run"
-            className="rounded-lg bg-signal-500 px-4 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-signal-400"
+          <button
+            onClick={() => onNavigate("hardware")}
+            className="ml-3 rounded-lg bg-signal-500 px-4 py-2 text-sm font-semibold text-ink-950 transition-colors hover:bg-signal-400"
           >
             Get started
-          </a>
+          </button>
         </nav>
 
         <button
@@ -58,14 +63,20 @@ export function Header() {
       {open && (
         <nav className="border-t border-ink-800 bg-ink-950 px-4 py-3 md:hidden">
           {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              onClick={() => setOpen(false)}
-              className="block rounded-lg px-3 py-2.5 text-sm font-medium text-ink-300 hover:bg-ink-850 hover:text-signal-400"
+            <button
+              key={l.id}
+              onClick={() => {
+                onNavigate(l.id);
+                setOpen(false);
+              }}
+              className={`block w-full rounded-lg px-3 py-2.5 text-left text-sm font-medium ${
+                page === l.id
+                  ? "bg-ink-850 text-signal-400"
+                  : "text-ink-300 hover:bg-ink-850 hover:text-signal-400"
+              }`}
             >
               {l.label}
-            </a>
+            </button>
           ))}
         </nav>
       )}
