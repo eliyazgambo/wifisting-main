@@ -1,0 +1,2456 @@
+/* ====================================================================
+   Base surface.
+
+   The window background belongs on this rule, which is the one that
+   actually applies - a second `window` block further down overrides
+   anything set earlier, so adding another one above it does nothing.
+
+   This was transparent. A fresh install with no saved theme has no theme
+   class either, so nothing set the background and the toolkit default
+   showed through: green text on a white window. That is what a Mint live
+   USB looked like.
+   ==================================================================== */
+window {
+    background-color: #0d0f13;
+    color: #ededf0;
+    font-family: "Neuropol", "JetBrains Mono", "DejaVu Sans Mono", monospace;
+}
+
+/* ---------- background GIF ---------- */
+
+.app-background {
+    background: #000000;
+}
+
+/* ---------- headerbar ---------- */
+
+headerbar {
+    min-height: 46px;
+    padding: 3px 7px;
+    background: rgba(3, 4, 6, 0.55);
+    color: #f8f8fa;
+    border-bottom: 1px solid #8f1329;
+    box-shadow: none;
+}
+
+.header-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+/* ---------- buttons ---------- */
+
+button {
+    color: #e8e8eb;
+    background: rgba(20, 21, 26, 0.75);
+    border: 1px solid #343740;
+    border-radius: 5px;
+    padding: 5px 8px;
+    box-shadow: none;
+}
+
+button:hover {
+    color: #ffffff;
+    background: rgba(45, 10, 18, 0.80);
+    border-color: #f0183d;
+}
+
+button:active,
+button:checked {
+    background: #a90828;
+    border-color: #ff3152;
+    color: #ffffff;
+}
+
+button.accent {
+    background: #bd092d;
+    border-color: #ff3152;
+    color: #ffffff;
+}
+
+button.accent:hover {
+    background: #e10d37;
+    border-color: #ff6179;
+}
+
+button.flat {
+    min-width: 20px;
+    min-height: 20px;
+    padding: 2px;
+    background: transparent;
+    border-color: transparent;
+}
+
+/* ---------- header status ---------- */
+
+.toolbar-item {
+    margin: 0 5px;
+}
+
+.toolbar-value {
+    color: #ff2147;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+.toolbar-caption {
+    color: #7f838e;
+    font-size: 9px;
+}
+
+/* ---------- sidebar ---------- */
+
+.sidebar {
+    background: rgba(3, 4, 6, 0.55);
+    border-right: 1px solid #333640;
+}
+
+.sidebar-title {
+    color: #ff2147;
+    font-size: 13px;
+    font-weight: bold;
+    padding: 8px 9px 3px;
+}
+
+.sidebar-section {
+    color: #777c87;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 8px 9px 2px;
+}
+
+.sidebar button {
+    min-height: 28px;
+    margin: 1px 5px;
+    padding: 4px 6px;
+    background: transparent;
+    border-color: transparent;
+    font-size: 11px;
+}
+
+.sidebar button:hover {
+    background: rgba(74, 7, 21, 0.60);
+    border-color: #9f122c;
+}
+
+/* ---------- dashboard ---------- */
+
+.dashboard {
+    background: rgba(3, 4, 6, 0.35);
+    padding: 13px;
+}
+
+.page-title {
+    color: #ffffff;
+    font-size: 19px;
+    font-weight: bold;
+}
+
+.page-subtitle {
+    color: #858a95;
+    font-size: 11px;
+}
+
+.module-card {
+    min-width: 138px;
+    min-height: 78px;
+    padding: 10px;
+    background: rgba(13, 15, 19, 0.75);
+    border: 1px solid #30333b;
+    border-radius: 7px;
+    opacity: 0.82;
+
+    /* Declared on the base rule, not only on :hover. A transition set on
+       :hover animates the way in and snaps back instantly on the way out,
+       which reads as a glitch rather than an effect. */
+    transition: background-color 140ms ease-out,
+                border-color     140ms ease-out,
+                box-shadow       140ms ease-out,
+                opacity          140ms ease-out,
+                padding          140ms ease-out,
+                margin           140ms ease-out;
+}
+
+/* Hover: the card floats toward the pointer and the rest fade back.
+ *
+ * GTK CSS has no `transform`, so growing cannot be done with scale(), and
+ * the size is animated directly instead. Padding is the lever, not
+ * min-width/min-height: those are content-box, and the tile's content
+ * (the widest label) is already wider and taller than any minimum small
+ * enough to leave the dashboard layout alone - raising them on :hover
+ * moved nothing measurable. Padding sits outside the content box, so
+ * +7px a side always grows the border box by 14px, whatever the content
+ * measures and whichever theme set the base padding.
+ *
+ * The negative margin pulls exactly those 14px back out of the grid
+ * footprint, so the tile inflates over its neighbours in place. The
+ * margin must stay at half the growth: 14px of growth, -7px a side.
+ * Change one without the other and the grid drifts under the pointer.
+ *
+ * The padding transition goes on the base rule so the shrink animates
+ * too; declared only on :hover it animates in and snaps out.
+ *
+ * Themes set their own base padding further down this file, so each one
+ * needs a matching :hover rule at the very end - see "tile hover growth".
+ */
+.module-card:hover {
+    background: rgba(55, 7, 18, 0.95);
+    border-color: #f0183d;
+    box-shadow: 0 0 0 1px rgba(240, 24, 61, 0.45),
+                0 14px 28px rgba(0, 0, 0, 0.55);
+    opacity: 1;
+    padding: 17px;
+    margin: -7px;
+}
+
+/* Pressed: settle back down. Without this a click fires the same effect
+   as a hover and the card does not acknowledge the press. */
+.module-card:active {
+    background: rgba(78, 10, 26, 1);
+    border-color: #ff4d6a;
+    box-shadow: 0 0 0 1px rgba(240, 24, 61, 0.65),
+                0 3px 8px rgba(240, 24, 61, 0.35);
+}
+
+.module-card-title {
+    color: #f5f5f7;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.module-card-category {
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.module-description {
+    color: #8a8f99;
+    font-size: 9px;
+    line-height: 1.3;
+    opacity: 0;
+    transition: opacity 150ms ease;
+}
+
+.module-card:hover .module-description {
+    opacity: 1;
+}
+
+/* ---------- target panel ---------- */
+
+.panel {
+    background: rgba(3, 4, 6, 0.55);
+    border-left: 1px solid #333640;
+}
+
+.panel-title {
+    color: #ff2147;
+    font-weight: bold;
+    padding: 9px;
+}
+
+.target-empty {
+    color: #6f737d;
+    font-size: 10px;
+    padding: 12px;
+}
+
+.radar {
+    background: rgba(2, 3, 5, 0.65);
+    border: 1px solid #a20d29;
+    border-radius: 999px;
+    color: #e20d38;
+    font-size: 45px;
+    margin: 13px;
+    padding: 21px;
+}
+
+/* ---------- target panel captions + values ---------- */
+
+.target-caption {
+    color: #e7e7e7;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 0.6px;
+}
+
+.target-value {
+    color: #ffd60a;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+/* ---------- event drawer ---------- */
+
+.event-drawer {
+    background: rgba(3, 4, 6, 0.55);
+    border-top: 1px solid #393c45;
+}
+
+.event-title {
+    color: #ff2147;
+    font-weight: bold;
+    padding: 6px 9px;
+}
+
+/* ---------- text views (all monospace output surfaces) ---------- */
+
+/* GTK4 draws a GtkTextView's interior through an internal "text"
+   subnode. Setting background-color on the widget alone doesn't reach
+   it, so without hitting "> text" the default theme's light gray
+   leaks through and every text view becomes a pale rectangle. */
+textview,
+.event-view {
+    background-color: rgba(2, 3, 5, 0.75);
+    color: #b9bdc5;
+    /* Roomier than it was: 6px made dense tool output hard to scan, and the
+       pane had no edge of its own so it read as part of the card behind it. */
+    padding: 10px 12px;
+    border: 1px solid rgba(120, 132, 150, 0.16);
+    border-radius: 7px;
+}
+
+/* A visible caret and selection: the default is near-invisible on this
+   background, which makes the panes feel non-interactive. */
+textview > text selection,
+.event-view > text selection {
+    background-color: rgba(77, 158, 245, 0.35);
+    color: #f0f4f8;
+}
+
+textview > text cursor,
+.event-view > text cursor {
+    background-color: #8fa4bd;
+}
+
+textview > text,
+.event-view > text {
+    background-color: transparent;
+}
+
+.event-view {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 10px;
+}
+
+/* Scrolled viewports paint no background of their own — let the text
+   view's own border-radius be the only visible edge. */
+scrolledwindow > viewport {
+    background-color: transparent;
+}
+
+/* ---------- notebook ---------- */
+
+notebook {
+    background: rgba(3, 4, 6, 0.35);
+}
+
+notebook > header {
+    background: rgba(3, 4, 6, 0.55);
+    border-bottom: 1px solid #333640;
+}
+
+notebook > header tabs tab {
+    color: #9296a0;
+    background: transparent;
+    border: 0;
+    padding: 5px 8px;
+}
+
+notebook > header tabs tab:checked {
+    color: #ffffff;
+    background: rgba(23, 24, 29, 0.75);
+    box-shadow: inset 0 -2px #ff1744;
+}
+
+.tab-label {
+    min-width: 100px;
+}
+
+.tab-close {
+    color: #888d97;
+}
+
+.tab-close:hover {
+    color: #ffffff;
+    background: #bc0b2e;
+}
+
+/* ---------- placeholder ---------- */
+
+.module-placeholder {
+    background: rgba(3, 4, 6, 0.35);
+    padding: 22px;
+}
+
+.placeholder-icon {
+    color: #e20d38;
+}
+
+.placeholder-text {
+    color: #80858f;
+    font-size: 11px;
+}
+
+/* ---------- paned separators ---------- */
+
+paned > separator {
+    min-width: 4px;
+    min-height: 4px;
+    background: #17191e;
+}
+
+paned > separator:hover {
+    background: #d50c34;
+}
+
+terminal {
+    padding: 5px;
+}
+
+/* ---------- dependency manager ---------- */
+
+.dependency-page {
+    background: rgba(3, 4, 6, 0.35);
+    padding: 16px;
+}
+
+.dependency-summary {
+    color: #a6aab3;
+    font-size: 10px;
+    padding: 2px 3px 6px;
+}
+
+.dependency-page searchentry {
+    min-height: 30px;
+    color: #f1f1f3;
+    background: rgba(8, 9, 12, 0.85);
+    border: 1px solid #343740;
+    border-radius: 5px;
+}
+
+.dependency-page searchentry:focus-within {
+    border-color: #ff1744;
+    box-shadow: 0 0 0 1px rgba(255, 23, 68, 0.22);
+}
+
+.dependency-page list {
+    color: #ededf0;
+    background: rgba(6, 7, 10, 0.78);
+    border: 1px solid #292c34;
+    border-radius: 6px;
+}
+
+.dependency-page list > row {
+    min-height: 47px;
+    padding: 7px 9px;
+    background: rgba(9, 10, 14, 0.78);
+    border-bottom: 1px solid #24272e;
+}
+
+.dependency-page list > row:hover {
+    background: rgba(39, 7, 15, 0.82);
+}
+
+.dependency-name {
+    color: #f5f5f7;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.dependency-package {
+    color: #767b85;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 9px;
+}
+
+.dependency-group {
+    min-width: 62px;
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.dependency-status {
+    min-width: 68px;
+    padding: 4px 7px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.dependency-status.installed {
+    color: #62e690;
+    background: rgba(13, 77, 38, 0.55);
+    border: 1px solid #247d45;
+}
+
+.dependency-status.missing {
+    color: #ff526f;
+    background: rgba(91, 7, 25, 0.62);
+    border: 1px solid #ad1533;
+}
+
+.dependency-install {
+    min-width: 66px;
+}
+
+.dependency-install:disabled {
+    color: #5f636c;
+    background: rgba(12, 13, 16, 0.65);
+    border-color: #25272d;
+}
+
+/* ---------- CVE browser ---------- */
+
+.cve-category {
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.cve-hw {
+    color: #767b85;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 9px;
+}
+
+.cve-severity {
+    min-width: 62px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 9px;
+    font-weight: bold;
+}
+
+.cve-severity.cve-sev-critical {
+    color: #ff526f;
+    background: rgba(91, 7, 25, 0.62);
+    border: 1px solid #ff2147;
+}
+
+.cve-severity.cve-sev-high {
+    color: #ffb020;
+    background: rgba(91, 53, 7, 0.55);
+    border: 1px solid #ffb020;
+}
+
+.cve-severity.cve-sev-med {
+    color: #6fb3ff;
+    background: rgba(7, 46, 91, 0.55);
+    border: 1px solid #2f7dd6;
+}
+
+.cve-severity.cve-sev-low {
+    color: #62e690;
+    background: rgba(13, 77, 38, 0.55);
+    border: 1px solid #247d45;
+}
+
+/* ---------- module page framework ---------- */
+
+.module-page {
+    background: rgba(3, 4, 6, 0.35);
+}
+
+.module-header {
+    background: rgba(3, 4, 6, 0.55);
+    border-bottom: 1px solid #333640;
+    padding: 8px 12px;
+}
+
+.module-header-icon {
+    color: #ff2147;
+}
+
+.module-header-title {
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.module-header-category {
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+    min-width: 80px;
+}
+
+.status-pill {
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 9px;
+    font-weight: bold;
+    min-width: 60px;
+}
+
+.status-pill.status-idle {
+    color: #777c87;
+    background: rgba(49, 52, 59, 0.75);
+    border: 1px solid #31343b;
+}
+
+.status-pill.status-running {
+    color: #ff0000;
+    background: rgba(74, 7, 21, 0.75);
+    border: 1px solid #ff0000;
+}
+
+.status-pill.status-error {
+    color: #ffffff;
+    background: #ff0000;
+    border: 1px solid #ff3152;
+}
+
+.status-pill.status-success {
+    color: #62e690;
+    background: rgba(13, 77, 38, 0.55);
+    border: 1px solid #247d45;
+}
+
+.module-submenu-scroll {
+    background: rgba(3, 4, 6, 0.55);
+    border-right: 1px solid #333640;
+}
+
+.module-submenu {
+    background: transparent;
+}
+
+.module-submenu-row {
+    min-height: 38px;
+    padding: 8px 12px;
+    margin: 2px 6px;
+    border-radius: 4px;
+    background: transparent;
+    border: 1px solid transparent;
+}
+
+.module-submenu-row:hover {
+    background: rgba(74, 7, 21, 0.60);
+    border-color: #9f122c;
+}
+
+.module-submenu-row:selected {
+    background: rgba(173, 8, 46, 0.68);
+    border-color: #ff2147;
+}
+
+.module-submenu-row:selected .module-submenu-label {
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.module-submenu-icon {
+    color: #888d97;
+}
+
+.module-submenu-row:selected .module-submenu-icon {
+    color: #ff2147;
+}
+
+.module-submenu-label {
+    color: #9296a0;
+    font-size: 13px;
+}
+
+.module-stack {
+    background: rgba(3, 4, 6, 0.35);
+    padding: 16px;
+}
+
+.module-stack-page {
+    background: transparent;
+}
+
+/* ---------- dashboard tile internals ---------- */
+
+.module-card-inner {
+    padding: 2px;
+}
+
+.module-card-toprow {
+    min-height: 10px;
+}
+
+.module-card-icon {
+    /* The bundled icons carry their own fill, because a resource-loaded SVG
+       is a plain image and cannot be recoloured by `color` - that is why
+       they rendered black-on-dark for so long. The fill baked into the
+       files is the default theme's red; resting/hover contrast is done with
+       opacity, which does apply to a plain image. */
+    opacity: 0.8;
+    margin-top: 2px;
+    margin-bottom: 2px;
+}
+
+.module-card:hover .module-card-icon {
+    opacity: 1;
+}
+
+/* ---------- section cards ---------- */
+
+/* Summary card accents — a coloured left bar, a caption and a large value.
+   Used by the channel occupancy page. */
+.stat-accent {
+    background: #4d9ef5;
+    border-radius: 2px;
+    min-width: 4px;
+}
+.stat-value {
+    font-size: 19px;
+    font-weight: 700;
+    color: #f0f4f8;
+}
+.theme-matrix .stat-accent { background: #00ff41; }
+.theme-matrix .stat-value  { color: #00ff41; }
+.theme-ghost  .stat-accent { background: #007bff; }
+
+
+/* Bar chart above each Stats tab. Same surface treatment as a card, so it
+   reads as a summary panel rather than floating loose above the rows. */
+.stats-chart {
+    background: rgba(13, 15, 19, 0.55);
+    border: 1px solid rgba(120, 132, 150, 0.16);
+    border-radius: 7px;
+    padding: 8px 10px;
+    margin-bottom: 2px;
+}
+.theme-matrix .stats-chart { border-color: rgba(0, 255, 65, 0.18); }
+.theme-ghost  .stats-chart { border-color: rgba(0, 123, 255, 0.20); }
+
+.section-card {
+    background: rgba(13, 15, 19, 0.72);
+    border: 1px solid #30333b;
+    border-radius: 7px;
+    padding: 12px;
+    margin-bottom: 12px;
+}
+
+.section-title {
+    color: #ff2147;
+    font-size: 11px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 8px;
+}
+
+.section-body {
+    color: #e7e7e7;
+    font-size: 10px;
+    line-height: 1.5;
+}
+
+/* ---------- tables ---------- */
+
+.module-table {
+    color: #ededf0;
+    background: rgba(6, 7, 10, 0.78);
+    border: 1px solid #292c34;
+    border-radius: 6px;
+}
+
+.module-table header {
+    background: rgba(20, 21, 26, 0.78);
+    border-bottom: 1px solid #ff2147;
+}
+
+.module-table header > * {
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 6px 8px;
+}
+
+.module-table row:nth-child(even) {
+    background: rgba(13, 15, 19, 0.78);
+}
+
+.module-table row:nth-child(odd) {
+    background: rgba(17, 19, 24, 0.78);
+}
+
+.module-table row:hover {
+    background: rgba(39, 7, 15, 0.82);
+}
+
+.module-table cell {
+    padding: 6px 8px;
+    font-size: 10px;
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+}
+
+/* ---------- form controls ---------- */
+
+.module-page entry,
+.module-page spinbutton,
+.module-page combobox,
+.module-page switch {
+    color: #f1f1f3;
+    background: rgba(8, 9, 12, 0.85);
+    border: 1px solid #343740;
+    border-radius: 5px;
+    padding: 6px 8px;
+}
+
+.module-page entry:focus,
+.module-page spinbutton:focus,
+.module-page combobox:focus {
+    border-color: #ff1744;
+    box-shadow: 0 0 0 1px rgba(255, 23, 68, 0.22);
+}
+
+.module-page button {
+    font-size: 11px;
+}
+
+/* ---------- command palette ---------- */
+
+.palette-label {
+    color: #e7e7e7;
+    font-size: 11px;
+    padding: 6px 4px;
+}
+
+.palette-label:hover {
+    color: #ffffff;
+}
+
+/* ---------- toast ---------- */
+
+.toast-box {
+    background: rgba(3, 4, 6, 0.90);
+    border: 1px solid #ff2147;
+    border-radius: 6px;
+    padding: 8px 14px;
+    box-shadow: 0 0 0 1px rgba(255, 23, 68, 0.25);
+}
+
+.toast-label {
+    color: #ffffff;
+    font-size: 11px;
+    font-weight: bold;
+}
+
+/* ---------- splash progress ---------- */
+
+.splash-progress {
+    color: #ff2147;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 0.8px;
+}
+
+/* ---------- polish round ---------- */
+
+/* header status values in amber */
+.toolbar-value {
+    color: #ffd60a;
+}
+
+/* slightly bigger module names in the sidebar */
+.sidebar button {
+    font-size: 13px;
+}
+
+/* centered, larger category header */
+.sidebar-section {
+    font-size: 11px;
+    letter-spacing: 1.2px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+}
+
+/* bigger splash label */
+.splash-progress {
+    font-size: 16px;
+    letter-spacing: 1.2px;
+}
+
+/* red loading bar under the splash */
+progressbar.splash-bar > trough {
+    background: rgba(2, 3, 5, 0.85);
+    border: 1px solid #a20d29;
+    border-radius: 4px;
+    min-height: 8px;
+}
+
+progressbar.splash-bar > trough > progress {
+    background: #ff2147;
+    border-radius: 3px;
+    min-height: 8px;
+}
+
+/* ---------- event drawer severity toggles ---------- */
+
+.evt-toggle {
+    min-width: 0;
+    padding: 2px 8px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #8a8f99;
+}
+
+.evt-toggle:checked {
+    color: #ffffff;
+    background: rgba(173, 8, 46, 0.75);
+    border-color: #ff2147;
+}
+
+/* ---------- target panel quick-actions ---------- */
+
+.target-jump {
+    min-width: 0;
+    padding: 4px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    color: #ffd60a;
+    border: 1px solid #ffd60a;
+    background: transparent;
+}
+
+.target-jump:hover {
+    background: rgba(255, 214, 10, 0.15);
+    color: #ffffff;
+}
+
+/* ---------- palette section headers ---------- */
+
+.palette-section {
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    padding: 4px 0;
+}
+
+/* wider tabs so live titles are readable */
+notebook > header tabs tab {
+    min-width: 160px;
+}
+
+/* ---------- help page body text ---------- */
+
+.help-text {
+    font-size: 13px;
+    line-height: 1.55;
+    color: #d0d4dc;
+    padding: 4px 0;
+}
+
+/* headers within help sections */
+.help-text:not(:first-child) {
+    margin-top: 8px;
+}
+
+/* ==== ambient animations ==== */
+
+/* Pulsing status pill for running modules. The class is set on every
+   running indicator (module headers, scanners, attackers), so one rule
+   here makes them all breathe. */
+@keyframes wf-breathe {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.45; }
+    100% { opacity: 1; }
+}
+.status-running { animation: wf-breathe 1500ms ease-in-out infinite; }
+
+/* IDS severity reads as tempo: the worse the finding, the faster it
+   breathes. Colour alone was carrying this, and a screen of rows is
+   easy to stop seeing. Glow rather than opacity, so the text stays
+   readable while the row still pulls the eye. */
+@keyframes wf-alert-fast {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 33, 71, 0.0); }
+    50%  { box-shadow: 0 0 10px 1px rgba(255, 33, 71, 0.60); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 33, 71, 0.0); }
+}
+@keyframes wf-alert-slow {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 176, 32, 0.0); }
+    50%  { box-shadow: 0 0 8px 1px rgba(255, 176, 32, 0.50); }
+    100% { box-shadow: 0 0 0 0 rgba(255, 176, 32, 0.0); }
+}
+.ids-alert-high { animation: wf-alert-fast 850ms ease-in-out infinite; }
+.ids-alert-med  { animation: wf-alert-slow 1900ms ease-in-out infinite; }
+
+/* Remote nodes: online breathes slowly, unknown is still waiting for a
+   heartbeat and blinks faster. Offline stays flat on purpose - something
+   that is gone should not keep drawing the eye. */
+.node-online  { animation: wf-breathe 2800ms ease-in-out infinite; }
+.node-unknown { animation: wf-breathe 1300ms ease-in-out infinite; }
+
+/* sidebar hover glow */
+.sidebar button {
+    transition: box-shadow 120ms ease-out,
+                background-color 120ms ease-out;
+}
+.sidebar button:hover {
+    box-shadow: inset 0 0 12px rgba(255,59,59,0.28);
+    background-color: rgba(255,59,59,0.06);
+}
+
+/* cursor feedback */
+
+/* toast fade-in */
+.toast-box { }
+/* event drawer smooth scrollbar */
+.event-view scrollbar {
+    transition: opacity 200ms;
+}
+
+/* ==== popover theming (right-click menus, palette) ==== */
+
+popover,
+.popover {
+    background: transparent;
+}
+
+popover > contents {
+    background-color: rgba(12, 8, 10, 0.97);
+    border: 1px solid rgba(255, 59, 59, 0.45);
+    border-radius: 8px;
+    padding: 6px;
+    box-shadow: 0 6px 28px rgba(255, 59, 59, 0.35),
+                0 0 0 1px rgba(255, 59, 59, 0.10);
+}
+
+popover button,
+popover > contents button {
+    background-color: transparent;
+    background-image: none;
+    border: none;
+    border-radius: 5px;
+    color: #d8d8d8;
+    padding: 7px 14px;
+    margin: 1px 0;
+    transition: background-color 100ms ease-out,
+                color 100ms ease-out;
+    box-shadow: none;
+}
+
+popover button:hover {
+    background-color: rgba(255, 59, 59, 0.22);
+    color: #ff8080;
+}
+
+popover button:active,
+popover button:checked {
+    background-color: rgba(255, 59, 59, 0.38);
+    color: #ffb0b0;
+}
+
+popover separator {
+    background-color: rgba(255, 59, 59, 0.25);
+    min-height: 1px;
+    margin: 4px 2px;
+}
+
+popover label {
+    color: #cfcfcf;
+}
+
+popover entry,
+popover searchentry {
+    background-color: rgba(255, 59, 59, 0.08);
+    border: 1px solid rgba(255, 59, 59, 0.35);
+    border-radius: 5px;
+    color: #eaeaea;
+    caret-color: #ff3b3b;
+}
+
+popover entry:focus,
+popover searchentry:focus {
+    border-color: #ff3b3b;
+    box-shadow: 0 0 0 2px rgba(255, 59, 59, 0.20);
+}
+
+.target-value-ok {
+    color: #62e690;
+    font-weight: bold;
+}
+
+/* ==== red glow borders on nav buttons ==== */
+
+.sidebar button {
+    border: 1px solid rgba(255, 59, 59, 0.35);
+    border-radius: 6px;
+    margin: 2px 6px;
+    box-shadow: 0 0 0 0 rgba(255, 59, 59, 0),
+                inset 0 0 0 0 rgba(255, 59, 59, 0);
+    transition: border-color 150ms ease-out,
+                box-shadow 150ms ease-out,
+                background-color 150ms ease-out;
+}
+
+.sidebar button:hover {
+    border-color: rgba(255, 59, 59, 0.85);
+    box-shadow: 0 0 10px 1px rgba(255, 59, 59, 0.45),
+                inset 0 0 12px rgba(255, 59, 59, 0.18);
+}
+
+.sidebar button:active,
+.sidebar button:checked {
+    border-color: #ff3b3b;
+    box-shadow: 0 0 14px 2px rgba(255, 59, 59, 0.55),
+                inset 0 0 16px rgba(255, 59, 59, 0.25);
+}
+
+/* Header bar toggles ("Modules", "Target", "Events") */
+headerbar togglebutton,
+headerbar button.toggle {
+    border: 1px solid rgba(255, 59, 59, 0.40);
+    border-radius: 6px;
+    box-shadow: 0 0 6px 0 rgba(255, 59, 59, 0.25);
+    transition: border-color 150ms ease-out,
+                box-shadow 150ms ease-out,
+                color 150ms ease-out;
+}
+
+headerbar togglebutton:hover,
+headerbar button.toggle:hover {
+    border-color: rgba(255, 59, 59, 0.90);
+    box-shadow: 0 0 12px 1px rgba(255, 59, 59, 0.55);
+    color: #ff8080;
+}
+
+headerbar togglebutton:checked,
+headerbar button.toggle:checked {
+    border-color: #ff3b3b;
+    box-shadow: 0 0 16px 2px rgba(255, 59, 59, 0.65),
+                inset 0 0 10px rgba(255, 59, 59, 0.20);
+    color: #ffb0b0;
+}
+
+.target-badge {
+    color: #555;
+    margin-right: 4px;
+    transition: color 150ms ease-out;
+}
+
+.target-badge.target-badge-live {
+    color: #ff3b3b;
+    text-shadow: 0 0 6px rgba(255, 59, 59, 0.75);
+}
+
+.target-chip {
+    background-color: rgba(255, 59, 59, 0.08);
+    border: 1px solid rgba(255, 59, 59, 0.30);
+    border-radius: 12px;
+    color: #d8d8d8;
+    padding: 3px 10px;
+    margin: 1px 0;
+    font-size: 11px;
+    transition: background-color 120ms, border-color 120ms;
+}
+
+.target-chip:hover {
+    background-color: rgba(255, 59, 59, 0.22);
+    border-color: rgba(255, 59, 59, 0.75);
+    color: #ffb0b0;
+}
+
+/* ==== new toast stack ==== */
+
+.toast {
+    background-color: rgba(12, 8, 10, 0.97);
+    border: 1px solid rgba(255, 59, 59, 0.55);
+    border-radius: 8px;
+    padding: 10px 12px;
+    min-width: 320px;
+    box-shadow: 0 4px 22px rgba(255, 59, 59, 0.32),
+                0 0 0 1px rgba(255, 59, 59, 0.12);
+}
+
+.toast-icon {
+    color: #ff3b3b;
+    opacity: 0.92;
+}
+
+.toast-title {
+    font-family: "Neuropol", "Orbitron", "Bank Gothic",
+                 "Michroma", "Adwaita Sans", sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #ff8080;
+}
+
+.toast-content {
+    color: #e2e2e2;
+    font-size: 12px;
+    line-height: 1.35;
+}
+
+.toast-close {
+    background: transparent;
+    background-image: none;
+    border: none;
+    padding: 0;
+    min-width: 20px;
+    min-height: 20px;
+    box-shadow: none;
+    color: #666;
+    border-radius: 4px;
+    transition: color 120ms, background-color 120ms;
+}
+
+.toast-close:hover {
+    color: #ff5252;
+    background-color: rgba(255, 59, 59, 0.15);
+}
+
+.toast-close-glyph {
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+/* severity variants */
+.toast-success { border-color: rgba(98, 230, 144, 0.65); }
+.toast-success .toast-icon { color: #62e690; }
+.toast-success .toast-title { color: #62e690; }
+.toast-success { box-shadow: 0 4px 22px rgba(98, 230, 144, 0.28),
+                             0 0 0 1px rgba(98, 230, 144, 0.10); }
+
+.toast-warn { border-color: rgba(255, 214, 10, 0.65); }
+.toast-warn .toast-icon { color: #ffd60a; }
+.toast-warn .toast-title { color: #ffd60a; }
+.toast-warn { box-shadow: 0 4px 22px rgba(255, 214, 10, 0.28),
+                          0 0 0 1px rgba(255, 214, 10, 0.10); }
+
+.toast-error { border-color: rgba(255, 59, 59, 0.95); }
+.toast-error { box-shadow: 0 4px 28px rgba(255, 59, 59, 0.50),
+                           0 0 0 1px rgba(255, 59, 59, 0.25); }
+.toast-error .toast-icon { color: #ff3b3b; }
+
+.toast-target { border-color: rgba(255, 130, 200, 0.65); }
+.toast-target .toast-icon { color: #ff82c8; }
+.toast-target .toast-title { color: #ff82c8; }
+.toast-target { box-shadow: 0 4px 22px rgba(255, 130, 200, 0.32),
+                            0 0 0 1px rgba(255, 130, 200, 0.12); }
+
+/* ==== notifications popover ==== */
+
+/* No chrome on the popover node itself. GTK4 draws a popover as an outer
+   "popover" node wrapping a "contents" node, and the theme styles the inner
+   one (popover.background > contents) with its own background, border and
+   radius. Styling the outer node as well paints a second, larger box around
+   the real one. The theme's box is the popover; everything below styles only
+   what goes inside it. */
+
+.notif-title {
+    font-family: "Neuropol", "Orbitron", "Bank Gothic",
+                 "Michroma", "Adwaita Sans", sans-serif;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+    color: #ff8080;
+}
+
+.notif-summary {
+    color: #8a8a8a;
+    font-size: 11px;
+    padding: 0 2px 4px 2px;
+}
+
+.notif-clear {
+    background: transparent;
+    background-image: none;
+    border: 1px solid rgba(255, 59, 59, 0.35);
+    box-shadow: none;
+    color: #b0b0b0;
+    font-size: 11px;
+    padding: 2px 8px;
+    min-height: 22px;
+    border-radius: 4px;
+}
+
+.notif-clear:hover {
+    color: #ff5252;
+    border-color: rgba(255, 59, 59, 0.75);
+    background-color: rgba(255, 59, 59, 0.12);
+}
+
+.notif-row {
+    padding: 6px 8px;
+}
+
+.notif-glyph {
+    font-size: 12px;
+    color: #6f6f6f;
+}
+
+.notif-time {
+    font-family: "JetBrains Mono", "Fira Code", "DejaVu Sans Mono", monospace;
+    font-size: 11px;
+    color: #6f6f6f;
+}
+
+.notif-msg {
+    color: #dcdcdc;
+    font-size: 12px;
+}
+
+.notif-info .notif-glyph { color: #6f6f6f; }
+.notif-ok    .notif-glyph { color: #62e690; }
+.notif-ok    .notif-msg   { color: #cfe9d8; }
+.notif-warn  .notif-glyph { color: #ffd60a; }
+.notif-warn  .notif-msg   { color: #ffe89a; }
+.notif-err   .notif-glyph { color: #ff3b3b; }
+.notif-err   .notif-msg   { color: #ff9b9b; }
+
+.notif-empty {
+    color: #7a7a7a;
+    font-size: 12px;
+    padding: 18px 10px;
+}
+
+/* ==== floating target panel ==== */
+
+.target-revealer {
+    background-color: rgba(14, 10, 12, 0.94);
+    border: 1px solid rgba(255, 59, 59, 0.50);
+    border-radius: 10px;
+    box-shadow: -6px 0 28px rgba(0, 0, 0, 0.65),
+                 0 0 22px rgba(255, 59, 59, 0.28),
+                 0 0 0 1px rgba(255, 59, 59, 0.10);
+    min-width: 220px;
+}
+
+.target-revealer .panel {
+    background-color: transparent;
+    border: none;
+    box-shadow: none;
+}
+
+/* ==== docked target panel (overrides earlier floating styles) ==== */
+
+.target-revealer {
+    background-color: transparent;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+    min-width: 0;
+    padding: 0;
+    margin: 0;
+}
+
+.target-revealer .panel {
+    background-color: rgba(14, 10, 12, 0.96);
+    border: none;
+    border-left: 1px solid rgba(255, 59, 59, 0.45);
+    border-radius: 0;
+    box-shadow: none;
+    padding: 0 10px 0 10px;
+}
+
+.target-revealer .panel:hover {
+    border-left: 1px solid rgba(255, 59, 59, 0.75);
+}
+
+/* Toast title sizing: give it room to breathe */
+.toast-title {
+    min-width: 200px;
+}
+
+.toast-content {
+    min-width: 220px;
+}
+
+/* Slightly wider toast so short titles don't ellipsize */
+.toast {
+    min-width: 360px;
+}
+
+/* ---------- Live Traffic / list views ---------- */
+
+columnview,
+listview,
+gridview {
+    background-color: rgba(2, 3, 5, 0.75);
+    color: #e0e0e0;
+    border-radius: 6px;
+}
+
+columnview > header,
+listview > header,
+gridview > header {
+    background-color: rgba(20, 21, 26, 0.85);
+    border-bottom: 1px solid #ff2147;
+}
+
+columnview > header > button,
+listview > header > button,
+gridview > header > button {
+    background-color: transparent;
+    background-image: none;
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 6px 8px;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+columnview > header > button:hover,
+listview > header > button:hover {
+    background-color: rgba(45, 10, 18, 0.80);
+    color: #ffffff;
+}
+
+/* lt-* helper classes (used by ARP HTTP view and Live Traffic) */
+.lt-mono {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 10px;
+    color: #b9bdc5;
+}
+
+.lt-header {
+    color: #ff2147;
+    font-size: 9px;
+    font-weight: bold;
+    padding: 4px 8px;
+    background-color: rgba(20, 21, 26, 0.78);
+}
+
+.lt-row {
+    background-color: rgba(2, 3, 5, 0.55);
+    padding: 3px 6px;
+    border-bottom: 1px solid #1a1c22;
+}
+
+.lt-row:hover {
+    background-color: rgba(39, 7, 15, 0.75);
+}
+
+/* ---------- splash screen wordmark ---------- */
+
+.splash-title {
+    font-family: "Neuropol", "Orbitron", "Bank Gothic",
+                 "Michroma", "Adwaita Sans", sans-serif;
+    font-size: 42px;
+    font-weight: 700;
+    color: #ff2147;
+    letter-spacing: 4px;
+}
+
+.splash-subtitle {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 11px;
+    color: #ffd60a;
+    letter-spacing: 3px;
+}
+
+/* ==== fingerprint correlation graph ==== */
+.corr-graph {
+    background-color: rgba(2, 3, 5, 0.78);
+    border: 1px solid #292c34;
+    border-radius: 6px;
+}
+
+/* ==== IDS alert severity ==== */
+.ids-alert-high {
+    color: #ff526f;
+    font-weight: bold;
+    border-left: 3px solid #ff2147;
+    padding-left: 8px;
+}
+.ids-alert-med {
+    color: #ffb020;
+    border-left: 3px solid #ffb020;
+    padding-left: 8px;
+}
+.ids-alert-info {
+    color: #b9bdc5;
+    border-left: 3px solid #444850;
+    padding-left: 8px;
+}
+
+/* ==== remote node status ==== */
+.node-online   { color: #62e690; font-weight: bold; }
+.node-unknown  { color: #ffb020; font-weight: bold; }
+.node-offline  { color: #ff526f; font-weight: bold; }
+
+/* ==== resolver hash-type pill ==== */
+.hash-v1 { color: #ffb020; font-weight: bold; }
+.hash-v2 { color: #ff526f; font-weight: bold; }
+
+/* ==== spectrum plot ==== */
+.spectrum-plot {
+    background-color: rgba(2, 3, 5, 0.80);
+    border: 1px solid #292c34;
+    border-radius: 6px;
+}
+
+/* ==== firmware analysis highlighting ==== */
+.hl-secret { color: #ff526f; font-weight: bold; }
+.hl-key    { color: #ffd60a; font-weight: bold; }
+.hl-url    { color: #6fb3ff; }
+.hl-admin  { color: #ff82c8; font-weight: bold; }
+
+/* ==== log view legibility inside section cards ==== */
+.section-card textview,
+.section-card .event-view {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 12px;
+    /* 1.55 rather than 1.5: monospace lines of log output run together at
+       the tighter setting once there are more than a screenful. */
+    line-height: 1.55;
+    color: #dfe3ea;
+    background-color: rgba(2, 3, 5, 0.92);
+    border: 1px solid rgba(120, 132, 150, 0.18);
+    padding: 10px 12px;
+}
+
+.section-card textview > text,
+.section-card .event-view > text {
+    background-color: transparent;
+}
+
+/* slightly larger monospace for general event drawer too,
+   since 10px was too small there as well */
+.event-view {
+    font-size: 11px;
+    line-height: 1.45;
+}
+
+/* ==== force log text legibility — hits the internal text subnode ==== */
+.event-view,
+.event-view text,
+textview.event-view text {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 13px;
+    color: #f0f3f7;
+    background-color: transparent;
+}
+
+.event-view {
+    background-color: rgba(2, 3, 5, 0.94);
+    padding: 10px 12px;
+}
+
+textview text {
+    font-size: 13px;
+    color: #f0f3f7;
+}
+
+/* ==== FINAL: match the internal text subnode directly ==== */
+/* In GTK4, the text inside a GtkTextView renders on an internal
+   "text" node that is a DIRECT child of the "textview" node. The
+   descendant selector ".event-view text" is not understood by
+   GTK4 CSS — only the direct-child "> text" form matches. These
+   rules use the correct form and win by being last in the file. */
+
+textview > text {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #f0f3f7;
+}
+
+textview.event-view > text,
+.section-card textview > text,
+.section-card .event-view > text {
+    font-size: 13px;
+    color: #f0f3f7;
+    background-color: transparent;
+}
+
+/* ==== WPS log hard override ==== */
+/* The WPS Attack tab wraps its log in a section-card, unlike the
+   eviltwin / pmkid / karma log views which are appended directly to
+   the page. This last rule targets the WPS log specifically with
+   maximum specificity to force a legible size regardless of any
+   other matching rules. */
+.wps-log,
+.wps-log > text,
+.wps-log text {
+    font-family: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+    font-size: 13px;
+    line-height: 1.5;
+    color: #f0f3f7;
+    background-color: rgba(2, 3, 5, 0.94);
+}
+
+.section-card .wps-log,
+.section-card .wps-log > text {
+    font-size: 13px;
+    color: #f0f3f7;
+}
+
+/* ---- fingerprint phase B ---- */
+.ble-addr-rand { color: #ffd60a; font-weight: bold; }
+.ble-addr-pub  { color: #62e690; font-weight: bold; }
+
+/* ==================================================================== */
+/*  THEMES                                                              */
+/* ==================================================================== */
+/* Each theme is scoped under a class on the toplevel window, so the     */
+/* default look is untouched and a theme only overrides what it needs.   */
+/* A class + element selector (.theme-x button) out-specifies the bare   */
+/* element rules above, so ordering does not matter.                     */
+/*                                                                       */
+/* GTK 4.14 has no transform - scale()/translate()/rotate() do not exist,*/
+/* so nothing here can move or grow a widget that way. Transitions,      */
+/* @keyframes and animation DO work on this version (verified against    */
+/* 4.14.5 with a colour probe), so the motion in this file is built from */
+/* colour, opacity, box-shadow and the additive padding/margin lever.    */
+/* ==================================================================== */
+
+/* ---------- Matrix Terminal ---------------------------------------- */
+/* Pitch black, neon green, hairline dark borders. Square, dense, and    */
+/* deliberately terminal-like: no rounding, no glow except on hover.     */
+
+.theme-matrix {
+    background-color: #000000;
+    color: #00FF41;
+}
+
+.theme-matrix button {
+    background-color: #000000;
+    background-image: none;
+    color: #00FF41;
+    border: 1px solid #1A1A1A;
+    border-radius: 0;
+    box-shadow: none;
+    padding: 5px 10px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+.theme-matrix button:hover {
+    border-color: #00FF41;
+    background-color: rgba(0, 255, 65, 0.08);
+    box-shadow: 0 0 6px rgba(0, 255, 65, 0.35);
+}
+
+.theme-matrix button:active,
+.theme-matrix button:checked {
+    background-color: #00FF41;
+    color: #000000;
+    border-color: #00FF41;
+    box-shadow: none;
+}
+
+.theme-matrix button:disabled {
+    color: #0d5f22;
+    border-color: #101010;
+}
+
+.theme-matrix button.accent {
+    background-color: #00FF41;
+    color: #000000;
+    border-color: #00FF41;
+}
+
+.theme-matrix button.flat {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+/* tabs: a status bar rather than cards */
+.theme-matrix notebook > header {
+    background-color: #000000;
+    border-bottom: 1px solid #1A1A1A;
+}
+
+.theme-matrix notebook > header > tabs > tab {
+    background-color: #000000;
+    color: #0f8f2f;
+    border: 1px solid #1A1A1A;
+    border-bottom: none;
+    border-radius: 0;
+    padding: 6px 14px;
+    letter-spacing: 0.6px;
+}
+
+.theme-matrix notebook > header > tabs > tab:hover {
+    color: #00FF41;
+    background-color: rgba(0, 255, 65, 0.06);
+}
+
+.theme-matrix notebook > header > tabs > tab:checked {
+    color: #00FF41;
+    background-color: #000000;
+    border-top: 2px solid #00FF41;
+    box-shadow: 0 0 10px rgba(0, 255, 65, 0.25);
+}
+
+/* menus: read like a terminal listing */
+.theme-matrix popover.menu > contents,
+.theme-matrix popover > contents {
+    background-color: #000000;
+    border: 1px solid #1A1A1A;
+    border-radius: 0;
+    box-shadow: 0 0 12px rgba(0, 255, 65, 0.22);
+}
+
+.theme-matrix popover.menu modelbutton,
+.theme-matrix popover.menu menuitem {
+    color: #00FF41;
+    border-radius: 0;
+    padding: 5px 10px;
+}
+
+.theme-matrix popover.menu modelbutton:hover,
+.theme-matrix popover.menu menuitem:hover {
+    background-color: rgba(0, 255, 65, 0.14);
+    color: #7dffa8;
+}
+
+.theme-matrix entry,
+.theme-matrix spinbutton {
+    background-color: #000000;
+    color: #00FF41;
+    border: 1px solid #1A1A1A;
+    border-radius: 0;
+    caret-color: #00FF41;
+}
+
+/* ---------- Ghost in the Shell ------------------------------------- */
+/* Translucent blue panels, electric blue accents, ghostly white text.   */
+/* Rounded and soft where Matrix is square and hard; alerts go orange.   */
+
+.theme-ghost {
+    background-color: rgba(10, 20, 30, 0.9);
+    color: #F0F4F8;
+}
+
+.theme-ghost button {
+    background-color: rgba(10, 20, 30, 0.72);
+    background-image: none;
+    color: #F0F4F8;
+    border: 1px solid rgba(0, 123, 255, 0.45);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.5);
+    padding: 6px 12px;
+    font-weight: 500;
+}
+
+.theme-ghost button:hover {
+    border-color: #007BFF;
+    background-color: rgba(0, 123, 255, 0.18);
+    box-shadow: 0 0 10px rgba(0, 123, 255, 0.45);
+}
+
+.theme-ghost button:active,
+.theme-ghost button:checked {
+    background-color: #007BFF;
+    color: #F0F4F8;
+    border-color: #4da3ff;
+    box-shadow: 0 0 14px rgba(0, 123, 255, 0.6);
+}
+
+.theme-ghost button:disabled {
+    color: rgba(240, 244, 248, 0.35);
+    border-color: rgba(0, 123, 255, 0.15);
+}
+
+.theme-ghost button.accent {
+    background-color: #007BFF;
+    color: #F0F4F8;
+    border-color: #4da3ff;
+}
+
+/* orange is reserved for alerts and destructive actions */
+.theme-ghost button.destructive-action,
+.theme-ghost button.destructive {
+    border-color: rgba(255, 107, 0, 0.65);
+    color: #FF6B00;
+}
+
+.theme-ghost button.destructive-action:hover,
+.theme-ghost button.destructive:hover {
+    background-color: rgba(255, 107, 0, 0.18);
+    border-color: #FF6B00;
+    box-shadow: 0 0 10px rgba(255, 107, 0, 0.45);
+}
+
+/* tabs: soft panels with an electric underline on the active one */
+.theme-ghost notebook > header {
+    background-color: rgba(10, 20, 30, 0.82);
+    border-bottom: 1px solid rgba(0, 123, 255, 0.30);
+}
+
+.theme-ghost notebook > header > tabs > tab {
+    background-color: rgba(10, 20, 30, 0.55);
+    color: rgba(240, 244, 248, 0.62);
+    border: 1px solid rgba(0, 123, 255, 0.18);
+    border-radius: 8px 8px 0 0;
+    padding: 6px 15px;
+    margin: 0 1px;
+}
+
+.theme-ghost notebook > header > tabs > tab:hover {
+    color: #F0F4F8;
+    background-color: rgba(0, 123, 255, 0.14);
+}
+
+.theme-ghost notebook > header > tabs > tab:checked {
+    color: #F0F4F8;
+    background-color: rgba(0, 123, 255, 0.22);
+    border-bottom: 2px solid #007BFF;
+    box-shadow: 0 0 12px rgba(0, 123, 255, 0.40);
+}
+
+/* menus: frosted panels */
+.theme-ghost popover.menu > contents,
+.theme-ghost popover > contents {
+    background-color: rgba(10, 20, 30, 0.94);
+    border: 1px solid rgba(0, 123, 255, 0.45);
+    border-radius: 10px;
+    box-shadow: 0 6px 22px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(0, 123, 255, 0.10);
+}
+
+.theme-ghost popover.menu modelbutton,
+.theme-ghost popover.menu menuitem {
+    color: #F0F4F8;
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+.theme-ghost popover.menu modelbutton:hover,
+.theme-ghost popover.menu menuitem:hover {
+    background-color: rgba(0, 123, 255, 0.22);
+    color: #ffffff;
+}
+
+.theme-ghost entry,
+.theme-ghost spinbutton {
+    background-color: rgba(10, 20, 30, 0.72);
+    color: #F0F4F8;
+    border: 1px solid rgba(0, 123, 255, 0.35);
+    border-radius: 8px;
+    caret-color: #007BFF;
+}
+
+/* ---------- channel picker (shared by both themes) ----------------- */
+.chan-title {
+    color: #ff8080;
+    font-weight: 700;
+    font-size: 11px;
+    letter-spacing: 1.6px;
+    text-transform: uppercase;
+}
+
+.chan-button {
+    min-width: 40px;
+    padding: 4px 6px;
+}
+
+/* ---------- theme coverage: cards, submenus, headers, status ---------- */
+/* The rules above only restyle buttons, tabs and menus, which leaves the
+   page content - cards, module submenus, titles, status pills - looking
+   default and makes a theme feel half-applied. These cover the rest. */
+
+/* ---- Matrix Terminal: content ---- */
+.theme-matrix .module-page,
+.theme-matrix .dependency-page,
+.theme-matrix .module-stack,
+.theme-matrix .module-stack-page {
+    /* translucent on purpose: the matrix rain is drawn behind the content,
+       so an opaque page would hide the very effect this theme exists for */
+    background-color: rgba(0, 0, 0, 0.45);
+    color: #00FF41;
+}
+
+.theme-matrix .section-card {
+    background-color: rgba(0, 0, 0, 0.72);
+    border: 1px solid #1A1A1A;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.theme-matrix .page-title,
+.theme-matrix .section-title,
+.theme-matrix .panel-title,
+.theme-matrix .module-header-title {
+    color: #00FF41;
+    letter-spacing: 0.8px;
+}
+
+.theme-matrix .page-subtitle,
+.theme-matrix .dependency-summary,
+.theme-matrix .dependency-package {
+    color: #0f8f2f;
+}
+
+.theme-matrix .dependency-name,
+.theme-matrix .module-submenu-label,
+.theme-matrix .sidebar-section {
+    color: #00FF41;
+}
+
+.theme-matrix .module-card-category {
+    color: #0f8f2f;
+    letter-spacing: 1.2px;
+}
+
+/* module submenu: a selected line is inverted, like a terminal cursor */
+.theme-matrix .module-submenu-row {
+    border-radius: 0;
+    border-left: 2px solid transparent;
+}
+
+.theme-matrix .module-submenu-row:hover {
+    background-color: rgba(0, 255, 65, 0.10);
+    border-left-color: #00FF41;
+}
+
+.theme-matrix .module-submenu-row:selected {
+    background-color: #00FF41;
+    border-left-color: #00FF41;
+}
+
+.theme-matrix .module-submenu-row:selected .module-submenu-label,
+.theme-matrix .module-submenu-row:selected .module-submenu-icon {
+    color: #000000;
+}
+
+.theme-matrix .status-pill {
+    border-radius: 0;
+    border: 1px solid #1A1A1A;
+    background-color: #000000;
+    color: #00FF41;
+}
+
+.theme-matrix .status-running { color: #00FF41; border-color: #00FF41; }
+.theme-matrix .status-idle    { color: #0f8f2f; }
+.theme-matrix .status-error   { color: #ff3b3b; border-color: #ff3b3b; }
+
+/* ---- Ghost in the Shell: content ---- */
+.theme-ghost .module-page,
+.theme-ghost .dependency-page,
+.theme-ghost .module-stack,
+.theme-ghost .module-stack-page {
+    background-color: rgba(10, 20, 30, 0.9);
+    color: #F0F4F8;
+}
+
+.theme-ghost .section-card {
+    background-color: rgba(12, 24, 36, 0.82);
+    border: 1px solid rgba(0, 123, 255, 0.30);
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.45);
+}
+
+.theme-ghost .page-title,
+.theme-ghost .section-title,
+.theme-ghost .panel-title,
+.theme-ghost .module-header-title {
+    color: #F0F4F8;
+    letter-spacing: 0.5px;
+}
+
+.theme-ghost .page-subtitle,
+.theme-ghost .dependency-summary,
+.theme-ghost .dependency-package {
+    color: rgba(240, 244, 248, 0.60);
+}
+
+.theme-ghost .dependency-name,
+.theme-ghost .module-submenu-label,
+.theme-ghost .sidebar-section {
+    color: #F0F4F8;
+}
+
+.theme-ghost .module-card-category {
+    color: rgba(0, 123, 255, 0.85);
+    letter-spacing: 1.2px;
+}
+
+.theme-ghost .module-submenu-row {
+    border-radius: 8px;
+    border-left: 2px solid transparent;
+}
+
+.theme-ghost .module-submenu-row:hover {
+    background-color: rgba(0, 123, 255, 0.16);
+    border-left-color: #007BFF;
+}
+
+.theme-ghost .module-submenu-row:selected {
+    background-color: rgba(0, 123, 255, 0.85);
+    border-left-color: #4da3ff;
+    box-shadow: 0 0 12px rgba(0, 123, 255, 0.45);
+}
+
+.theme-ghost .module-submenu-row:selected .module-submenu-label,
+.theme-ghost .module-submenu-row:selected .module-submenu-icon {
+    color: #ffffff;
+}
+
+.theme-ghost .status-pill {
+    border-radius: 10px;
+    border: 1px solid rgba(0, 123, 255, 0.40);
+    background-color: rgba(0, 123, 255, 0.14);
+    color: #F0F4F8;
+}
+
+.theme-ghost .status-running { color: #F0F4F8; border-color: rgba(0, 123, 255, 0.75); }
+.theme-ghost .status-idle    { color: rgba(240, 244, 248, 0.55); }
+/* orange means something is wrong, never decoration */
+.theme-ghost .status-error   { color: #FF6B00; border-color: #FF6B00; }
+
+/* Keep the pane edge on-theme rather than neutral grey. */
+.theme-matrix textview,
+.theme-matrix .event-view {
+    border-color: rgba(0, 255, 65, 0.20);
+}
+.theme-ghost textview,
+.theme-ghost .event-view {
+    border-color: rgba(0, 123, 255, 0.22);
+}
+
+/* ---------- splash artwork + progress ---------- */
+
+/* Rounded corners on the widget, not the pixels. A CSS radius clips during
+   rendering, so an animated splash stays rounded on every frame without
+   the mask being reapplied. The 4.14 selector is the older name; both are
+   listed so the radius works whichever GTK the build lands on. */
+.splash-rounded {
+    border-radius: 18px;
+}
+
+.splash-art {
+    border-radius: 18px;
+}
+
+/* Yellow loading bar and percentage. The bar colour is set on the trough
+   and on progress, because some themes draw the fill from `progress`
+   rather than inheriting the trough colour. */
+.splash-bar trough {
+    background-color: rgba(255, 214, 10, 0.14);
+    border-radius: 4px;
+    min-height: 8px;
+}
+
+.splash-bar progress {
+    background-color: #ffd60a;
+    border-radius: 4px;
+    min-height: 8px;
+}
+
+.splash-percent {
+    color: #ffd60a;
+    font-weight: 600;
+}
+
+/* ====================================================================
+   theme-monero — Monero orange on near-black.
+   
+   #FF6600 is the project's own orange; everything else is built from it
+   and from neutrals, so the palette stays recognisable without a logo.
+   The accent is deliberately the only saturated colour on screen.
+   ==================================================================== */
+
+.theme-monero {
+    background-color: #141414;
+    color: #F2F2F2;
+}
+
+/* Buttons: dark surface, orange edge, orange glow on hover. The resting
+   state keeps the border dim so a page of buttons is not a wall of
+   orange - the colour is for what you are pointing at. */
+.theme-monero button {
+    background-color: #1F1F1F;
+    background-image: none;
+    color: #F2F2F2;
+    border: 1px solid rgba(255, 102, 0, 0.38);
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
+    padding: 6px 12px;
+    font-weight: 500;
+    transition: background-color 130ms ease-out,
+                border-color     130ms ease-out,
+                box-shadow       130ms ease-out;
+}
+.theme-monero button:hover {
+    border-color: #FF6600;
+    background-color: rgba(255, 102, 0, 0.16);
+    box-shadow: 0 0 10px rgba(255, 102, 0, 0.45);
+}
+.theme-monero button:active {
+    background-color: rgba(255, 102, 0, 0.28);
+    border-color: #FF8533;
+}
+
+/* The primary action per page. Filled rather than outlined, because two
+   equally weighted buttons is how a form becomes a guess. */
+.theme-monero button.accent {
+    background-color: #FF6600;
+    background-image: none;
+    color: #141414;
+    border-color: #FF6600;
+    font-weight: 600;
+}
+.theme-monero button.accent:hover {
+    background-color: #FF8533;
+    border-color: #FF8533;
+}
+
+.theme-monero .section-card,
+.theme-monero .module-card {
+    background-color: rgba(31, 31, 31, 0.85);
+    border: 1px solid rgba(255, 102, 0, 0.16);
+    border-radius: 7px;
+}
+.theme-monero .module-card:hover {
+    background-color: rgba(255, 102, 0, 0.10);
+    border-color: #FF6600;
+    box-shadow: 0 0 0 1px rgba(255, 102, 0, 0.40),
+                0 8px 20px rgba(255, 102, 0, 0.22);
+}
+
+.theme-monero .stats-chart {
+    background: rgba(31, 31, 31, 0.65);
+    border: 1px solid rgba(255, 102, 0, 0.18);
+}
+.theme-monero .stat-accent { background: #FF6600; }
+
+.theme-monero .sidebar { background-color: #191919; }
+.theme-monero .sidebar button:hover {
+    background-color: rgba(255, 102, 0, 0.16);
+    border-color: #FF6600;
+}
+
+.theme-monero .page-title    { color: #FF6600; }
+.theme-monero .page-subtitle { color: #9A9A9A; }
+.theme-monero .section-title { color: #FF6600; }
+
+.theme-monero entry,
+.theme-monero .module-submenu {
+    background-color: #1B1B1B;
+    color: #F2F2F2;
+    border-color: rgba(255, 102, 0, 0.25);
+}
+.theme-monero entry:focus,
+.theme-monero entry:focus-within {
+    border-color: #FF6600;
+    box-shadow: 0 0 0 1px rgba(255, 102, 0, 0.45);
+}
+
+/* Tabs and the header bar: the active one is underlined in orange rather
+   than filled, so the row stays quiet while the app is in use. */
+.theme-monero .tab-button:hover { color: #FF6600; }
+.theme-monero .tab-button:checked {
+    color: #FF6600;
+    box-shadow: inset 0 -2px 0 #FF6600;
+}
+
+/* ====================================================================
+   theme-terminal — amber phosphor on black.
+
+   The other classic terminal look, and deliberately not green: "matrix"
+   already owns green, and two green themes would be one theme with a
+   different name. Amber is what a monochrome CRT actually used, because
+   P3 phosphor lasted longer than the green alternative.
+
+   The palette is narrow on purpose. A real terminal had one colour and
+   brightness did the rest of the work, so hierarchy here comes from
+   opacity and weight rather than hue.
+   ==================================================================== */
+
+.theme-terminal {
+    background-color: #0A0A0A;
+    color: #E8B860;
+}
+
+.theme-terminal button {
+    background-color: #141414;
+    background-image: none;
+    color: #E8B860;
+    border: 1px solid rgba(255, 176, 0, 0.32);
+    border-radius: 4px;
+    box-shadow: none;
+    padding: 6px 12px;
+    font-weight: 500;
+    transition: background-color 120ms ease-out,
+                border-color     120ms ease-out,
+                box-shadow       120ms ease-out;
+}
+.theme-terminal button:hover {
+    border-color: #FFB000;
+    background-color: rgba(255, 176, 0, 0.14);
+    box-shadow: 0 0 8px rgba(255, 176, 0, 0.35);
+}
+.theme-terminal button:active {
+    background-color: rgba(255, 176, 0, 0.24);
+}
+
+/* Primary action: filled amber, black text. Same logic as the other
+   themes - one filled button per page, everything else outlined. */
+.theme-terminal button.accent {
+    background-color: #FFB000;
+    background-image: none;
+    color: #0A0A0A;
+    border-color: #FFB000;
+    font-weight: 600;
+}
+.theme-terminal button.accent:hover {
+    background-color: #FFC333;
+    box-shadow: 0 0 12px rgba(255, 176, 0, 0.55);
+}
+
+/* Squarer than the other themes. Terminals had no rounded corners, and
+   the harder edge is most of what makes a UI read as one. */
+.theme-terminal .section-card,
+.theme-terminal .module-card {
+    background-color: rgba(20, 20, 20, 0.85);
+    border: 1px solid rgba(255, 176, 0, 0.18);
+    border-radius: 2px;
+}
+.theme-terminal .module-card:hover {
+    background-color: rgba(255, 176, 0, 0.09);
+    border-color: #FFB000;
+    box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.38),
+                0 0 16px rgba(255, 176, 0, 0.20);
+    border-radius: 2px;
+}
+
+.theme-terminal .stats-chart {
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(255, 176, 0, 0.16);
+    border-radius: 2px;
+}
+.theme-terminal .stat-accent { background: #FFB000; }
+
+.theme-terminal .sidebar { background-color: #0D0D0D; }
+.theme-terminal .sidebar button:hover {
+    background-color: rgba(255, 176, 0, 0.14);
+    border-color: #FFB000;
+}
+
+/* Titles in near-white amber rather than full amber: a wall of #FFB000
+   at heading size is hard to read, and the brightness should come from
+   the accent elements, not the text. */
+.theme-terminal .page-title    { color: #FFC333; }
+.theme-terminal .page-subtitle { color: #8A6A2E; }
+.theme-terminal .section-title { color: #FFB000; }
+
+.theme-terminal entry,
+.theme-terminal .module-submenu {
+    background-color: #111111;
+    color: #E8B860;
+    border: 1px solid rgba(255, 176, 0, 0.22);
+    border-radius: 2px;
+}
+.theme-terminal entry:focus,
+.theme-terminal entry:focus-within {
+    border-color: #FFB000;
+    box-shadow: 0 0 0 1px rgba(255, 176, 0, 0.40);
+}
+
+.theme-terminal .tab-button:hover { color: #FFB000; }
+.theme-terminal .tab-button:checked {
+    color: #FFB000;
+    box-shadow: inset 0 -2px 0 #FFB000;
+}
+
+/* ====================================================================
+   Theme completeness: the tile's children.
+
+   Every theme block above overrode .module-card but not the elements
+   inside it, so the icon and the category label kept the default red
+   while the card around them changed. A theme that only reaches the
+   container is worse than none - it looks broken rather than unthemed.
+   ==================================================================== */
+
+.theme-monero .module-card-icon     { color: #FF6600; }
+.theme-monero .module-card-category { color: #A8551A; }
+.theme-monero .module-card-title    { color: #F2F2F2; }
+.theme-monero .module-card-star     { color: #7A4A20; }
+
+.theme-terminal .module-card-icon     { color: #FFB000; }
+.theme-terminal .module-card-category { color: #8A6A2E; }
+.theme-terminal .module-card-title    { color: #E8B860; }
+.theme-terminal .module-card-star     { color: #6B5024; }
+
+/* ====================================================================
+   Shapes.
+   
+   Colour alone does not make an interface feel different; the geometry
+   does most of the work. These give each theme a silhouette rather than
+   a tint.
+   ==================================================================== */
+
+/* Monero: soft, rounded, with a full ring on hover. Reads as a card you
+   pick up. */
+.theme-monero .module-card {
+    border-radius: 12px;
+    padding: 12px;
+}
+.theme-monero button {
+    border-radius: 10px;
+    padding: 7px 14px;
+}
+.theme-monero .tab-button:checked {
+    border-radius: 6px 6px 0 0;
+    background-color: rgba(255, 102, 0, 0.10);
+}
+
+/* Terminal: square, with a left accent bar instead of a full border.
+   The bar is the tell - a terminal cursor sits at the left edge, and a
+   coloured strip there reads as one without drawing a cursor. */
+.theme-terminal .module-card {
+    border-radius: 0;
+    border-left: 3px solid rgba(255, 176, 0, 0.30);
+    border-top-color: rgba(255, 176, 0, 0.10);
+    border-right-color: rgba(255, 176, 0, 0.10);
+    border-bottom-color: rgba(255, 176, 0, 0.10);
+    padding: 10px 12px;
+}
+.theme-terminal .module-card:hover {
+    border-left-color: #FFB000;
+    border-left-width: 3px;
+    border-radius: 0;
+}
+.theme-terminal button {
+    border-radius: 0;
+    padding: 7px 14px;
+    border-left: 3px solid rgba(255, 176, 0, 0.45);
+}
+.theme-terminal button:hover {
+    border-left-color: #FFB000;
+    border-left-width: 3px;
+}
+.theme-terminal button.accent {
+    border-left: 3px solid #FFB000;
+}
+/* Tabs: squared off with a hard underline, the way a terminal's status
+   row is a row of cells rather than a set of pills. */
+.theme-terminal .tab-button {
+    border-radius: 0;
+    padding: 6px 14px;
+}
+.theme-terminal .tab-button:checked {
+    background-color: rgba(255, 176, 0, 0.08);
+    box-shadow: inset 0 -3px 0 #FFB000;
+}
+.theme-terminal .section-card {
+    border-radius: 0;
+    border-left: 3px solid rgba(255, 176, 0, 0.22);
+}
+.theme-terminal entry {
+    border-radius: 0;
+    border-left: 3px solid rgba(255, 176, 0, 0.30);
+}
+
+/* ====================================================================
+   tile hover growth.
+
+   .module-card:hover grows a tile 14px by raising its padding 7px a
+   side, and margin: -7px pulls that back so the grid footprint does not
+   change. The +7 is added to whatever padding the theme already set on
+   the tile, and the theme's own rule (`.theme-matrix button`,
+   `.theme-monero .module-card`, ...) would otherwise win on :hover, so
+   each one gets an explicit :hover padding here, after every theme
+   block, at a specificity that beats them.
+
+   These values are "that theme's base tile padding + 7" on each side.
+   If a theme's base padding changes, or a theme is added, update it
+   here too - a hover padding that is not exactly +7 a side makes the
+   margin mismatch the growth and the dashboard drifts under the
+   pointer. Themes that leave the base 10px alone need nothing here:
+   .module-card:hover already covers them.
+   ==================================================================== */
+
+.theme-matrix   .module-card:hover { padding: 12px 17px; }  /* 5px 10px  */
+.theme-ghost    .module-card:hover { padding: 13px 19px; }  /* 6px 12px  */
+.theme-monero   .module-card:hover { padding: 19px; }       /* 12px      */
+.theme-terminal .module-card:hover { padding: 17px 19px; }  /* 10px 12px */
+
+/* ====================================================================
+   Motion.
+
+   GTK 4.14 has no transform, so none of this may scale, slide or rotate
+   a widget. Everything below is colour, opacity, box-shadow or the
+   additive padding/margin lever - all of which animate, and all of which
+   keep a widget's footprint in the layout unchanged unless the rule says
+   otherwise. That constraint is why the entrance is a fade and the star
+   is a ring rather than a pop or a slide.
+   ==================================================================== */
+
+/* ---- dashboard tiles assemble instead of appearing ----
+
+   dashboard_populate() tags each tile .tile-in-<n> with its index, so
+   the stagger follows the visual reading order. fill-mode is backwards,
+   never forwards: forwards would pin opacity for the life of the widget
+   and the hover fade (0.82 -> 1) would stop working. */
+@keyframes wf-tile-in {
+    0%   { opacity: 0; }
+    100% { opacity: 0.82; }
+}
+.tile-in-0  { animation: wf-tile-in 260ms ease-out   0ms backwards; }
+.tile-in-1  { animation: wf-tile-in 260ms ease-out  30ms backwards; }
+.tile-in-2  { animation: wf-tile-in 260ms ease-out  60ms backwards; }
+.tile-in-3  { animation: wf-tile-in 260ms ease-out  90ms backwards; }
+.tile-in-4  { animation: wf-tile-in 260ms ease-out 120ms backwards; }
+.tile-in-5  { animation: wf-tile-in 260ms ease-out 150ms backwards; }
+.tile-in-6  { animation: wf-tile-in 260ms ease-out 180ms backwards; }
+.tile-in-7  { animation: wf-tile-in 260ms ease-out 210ms backwards; }
+.tile-in-8  { animation: wf-tile-in 260ms ease-out 240ms backwards; }
+.tile-in-9  { animation: wf-tile-in 260ms ease-out 270ms backwards; }
+.tile-in-10 { animation: wf-tile-in 260ms ease-out 300ms backwards; }
+.tile-in-11 { animation: wf-tile-in 260ms ease-out 330ms backwards; }
+
+/* ---- favorite star ping ----
+
+   Applied by dashboard_populate() only to the tile whose star was just
+   toggled, so it fires on the action and not on every repopulate. */
+@keyframes wf-star-pop {
+    0%   { box-shadow: 0 0 0 0 rgba(255, 214, 10, 0.75); }
+    100% { box-shadow: 0 0 0 12px rgba(255, 214, 10, 0); }
+}
+.star-pop { animation: wf-star-pop 450ms ease-out; }
+
+/* ---- notebook page crossfade ----
+
+   GtkNotebook has no page transition of its own (the module sub-pages
+   get a real slide because they are a GtkStack). This is the cheap
+   equivalent: notebook_page_switched() flags the incoming page. */
+@keyframes wf-page-in {
+    0%   { opacity: 0; }
+    100% { opacity: 1; }
+}
+.page-enter { animation: wf-page-in 190ms ease-out; }
+
+/* ---- theme switch crossfade ----
+
+   A theme is a class swap on the toplevel, which used to repaint the
+   whole window in one frame. These transitions make the colours glide
+   instead. Only `transition` is set here, so themes keep owning the
+   colours themselves - specificity does not enter into it, because no
+   theme block sets `transition` on these widgets. */
+window,
+.app-background,
+.sidebar,
+.sidebar button,
+.tab-button,
+.event-drawer,
+.panel,
+.section-card,
+.module-page,
+.stats-chart,
+entry {
+    transition: background-color 250ms ease,
+                color            250ms ease,
+                border-color     250ms ease,
+                box-shadow       250ms ease;
+}
+
+/* ---- panel lift ----
+
+   Buttons are deliberately not in this rule: every theme already gives
+   button:hover its own border + glow at higher specificity, and a
+   generic shadow here would either lose to them or fight them. Section
+   cards had no hover response at all, so they get one. */
+.section-card:hover {
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
+}
